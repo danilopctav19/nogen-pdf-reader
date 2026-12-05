@@ -15,6 +15,7 @@ O projeto surgiu como uma iniciativa de aprendizado e evoluiu para um leitor de 
 ## Demonstração
 
 ![Relatório](screenshots/graficos.png)
+Demonstração em vídeo: 
 
 ## 🧰 Tecnologias utilizadas
 
@@ -91,6 +92,7 @@ python main.py
 | Linux Mint 22.3 | ✅ |
 | Debian 13 | ✅ |
 | Zorin OS 18 | ✅ |
+| Xubuntu 25.10 | ✅ |
 | Ubuntu | 🧪 |
 
 ## 📌 Observações
