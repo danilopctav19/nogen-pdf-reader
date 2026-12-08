@@ -302,7 +302,7 @@ class NogenPDF(QMainWindow):
             self.fit_btn.setText("☐ Fit Width")
         else:
             self.fit_page_btn.setText("☐ Fit Page")
-        self.show_page
+        self.show_page()
 
     def update_recent_menu(self):
         self.recent_menu.clear()
