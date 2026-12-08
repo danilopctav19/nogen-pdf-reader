@@ -1,7 +1,7 @@
 import json
 import os
 import sys
-import fitz
+import pymupdf as fitz
 from PySide6.QtWidgets import (
     QApplication, QMainWindow, QLabel,
     QFileDialog, QToolBar, QScrollArea,
@@ -320,8 +320,7 @@ class NogenPDF(QMainWindow):
             action.triggered.connect(
                 lambda checked=False, p=path: self.open_recent_file(p)
             )
-
-        self.recent_menu.addAction(action)
+            self.recent_menu.addAction(action)
 
     def open_recent_file(self, path):
         if not os.path.exists(path):
