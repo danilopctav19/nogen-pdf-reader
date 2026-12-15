@@ -15,7 +15,7 @@ O projeto surgiu como uma iniciativa de aprendizado e evoluiu para um leitor de 
 ## Demonstração
 
 ![Relatório](screenshots/graficos.png)
-Demonstração em vídeo: 
+Demonstração em vídeo (download): https://github.com/danilopctav19/nogen-pdf-reader/raw/refs/heads/main/exemplos/demonstracao.webm
 
 ## 🧰 Tecnologias utilizadas
 
@@ -26,9 +26,11 @@ Demonstração em vídeo:
 ## ✨ Funcionalidades
 
 - 📂 Abertura de arquivos PDF
-- 📑 Histórico de arquivos recentes
+- 📑 Histórico de arquivos recentes (até 10 arquivos)
 - 📄 Navegação entre páginas
 - 🔢 Campo para navegação direta por número da página
+- 🔍 Pesquisa em documentos com destaque visual e navegação entre ocorrências
+- 🖼️ Painel lateral redimensionável de miniaturas de páginas sincronizado com a leitura
 - 🔍 Zoom por botões (+ e -)
 - ⌨️ Zoom por porcentagem editável
 - 🖱️ Zoom com `Ctrl + roda do mouse`
@@ -49,18 +51,24 @@ Demonstração em vídeo:
 - ✅ Fit Width
 - ✅ Fit Page
 - ✅ Manual do usuário
+- ✅ Histórico de arquivos recentes
+- ✅ Pesquisa em documentos
+- ✅ Miniaturas de páginas
 
-### Planejado
+### Próximos avanços (ordem definida: 1, 4, 2, 3)
 
-- 📂 Histórico de arquivos recentes
-- 🔍 Pesquisa em documentos
-- 🖼️ Miniaturas de páginas
+1. **Estabilidade:** consolidação da abertura consecutiva de PDFs, limpeza de estados entre documentos, correções de ajuste e validação do histórico de recentes.
+2. **Distribuição:** preparação de instalação prática no Linux (incluindo **antiX**) e evolução do empacotamento para **Windows**.
+3. **Avanços na pesquisa:** melhorias na experiência de busca (como contador de ocorrências e aviso quando não houver resultados).
+4. **Avanços nas miniaturas e visualização:** refinamentos no painel lateral e botão alternador **sol/lua (☀️ / 🌙)** para leitura confortável sem quebrar o tema escuro padrão, além de estudar a escolha de tema claro/escuro em fluxo inicial/instalação na fase de distribuição.
 
 ## 🎮 Controles
 
 - **Abrir PDF**: botão "Abrir"
+- **Miniaturas**: botão "Miniaturas" para exibir ou ocultar o painel lateral (e clique na miniatura para navegar)
 - **Próxima página**: botão "→" ou tecla seta direita
 - **Página anterior**: botão "←" ou tecla seta esquerda
+- **Pesquisar no documento**: `Ctrl+F` (ou campo "Localizar..."), `Enter` / botão "↓" para próxima ocorrência e botão "↑" para anterior
 - **Zoom in**: botão "+"
 - **Zoom out**: botão "-"
 - **Os botões Fit Page e Fit Width são controles diferentes, portanto, podem ser ativados nas caixas de seleção.**
@@ -70,7 +78,6 @@ Demonstração em vídeo:
 1. Instale as dependências:
 ```bash
 pip install -r requirements.txt
-```
 
 Ou pelo modo convencional:
 
@@ -94,6 +101,7 @@ python main.py
 | Zorin OS 18 | ✅ |
 | Xubuntu 25.10 | ✅ |
 | Ubuntu | 🧪 |
+| antiX | 🧪 |
 
 ## 📌 Observações
 
