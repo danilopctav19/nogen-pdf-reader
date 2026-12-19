@@ -89,6 +89,11 @@ pip install PySide6 PyMuPDF
 ```bash
 python main.py
 ```
+### AppImage (Linux):
+
+- Baixe o .AppImage da release v0.4 e dê permissão de execução (chmod +x).
+
+- Em sistemas sem FUSE (como testes em ambientes enxutos, incluindo antiX), rode com --appimage-extract-and-run.
 
 ## 💻 Compatibilidade
 
@@ -105,7 +110,9 @@ python main.py
 
 ## 📌 Observações
 
-Este projeto foi criado com fins educacionais e continua sendo aprimorado como parte do aprendizado em desenvolvimento de software.
+- Este projeto foi criado com fins educacionais e continua sendo aprimorado como parte do aprendizado em desenvolvimento de software.
+- Consumo de memória: em testes com o AppImage da v0.4, o uso de RAM ficou entre 141 MB e 147 MB (acima dos ~49,4 MB observados em teste anterior de .exe no Windows 10, devido ao runtime embarcado e às miniaturas).
+- Em pacotes portáteis/AppImage, o config.json relativo pode variar conforme o diretório de trabalho; melhorias no caminho de configuração ficam para o próximo ciclo.
 
 ## 📄 Documentação
 
