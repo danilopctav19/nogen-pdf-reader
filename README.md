@@ -105,7 +105,7 @@ python main.py
 | Debian 13 | ✅ |
 | Zorin OS 18 | ✅ |
 | Xubuntu 25.10 | ✅ |
-| Ubuntu | 🧪 |
+| Ubuntu | ✅ |
 | antiX | 🧪 |
 
 ## 📌 Observações
