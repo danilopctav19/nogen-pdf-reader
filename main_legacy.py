@@ -15,7 +15,7 @@ try:
         QAction, QShortcut
     )
     from PySide2.QtCore import Qt, QRectF, QSize, QTimer
-    from PySide2.QtGui import QImage, QPixmap, QKeySequence, QPainter, QColor, QWheelEvent, QIcon
+    from PySide2.QtGui import QPixmap, QKeySequence, QPainter, QColor, QWheelEvent, QIcon
     USANDO_PYSIDE2 = True
 except ImportError:
     from PySide6.QtWidgets import (
@@ -25,10 +25,18 @@ except ImportError:
     )
     from PySide6.QtCore import Qt, QRectF, QSize, QTimer
     from PySide6.QtGui import (
-        QAction, QShortcut, QImage, QPixmap, QKeySequence,
+        QAction, QShortcut, QPixmap, QKeySequence,
         QPainter, QColor, QWheelEvent, QIcon
     )
     USANDO_PYSIDE2 = False
+
+def pixmap_de_pagina(pix):
+    """Converte a página para QPixmap via PNG, sem compartilhar memória bruta."""
+    pixmap = QPixmap()
+    if not pixmap.loadFromData(pix.tobytes("png")):
+        print("Falha ao converter a página renderizada.", file=sys.stderr)
+    return pixmap
+
 
 class NogenPDF(QMainWindow):
 
@@ -212,17 +220,7 @@ class NogenPDF(QMainWindow):
         mat = fitz.Matrix(self.zoom, self.zoom)
         pix = page.get_pixmap(matrix=mat)
 
-        fmt = QImage.Format_RGB888 if pix.n < 5 else QImage.Format_RGBA8888
-
-        img = QImage(
-            pix.samples,
-            pix.width,
-            pix.height,
-            pix.stride,
-            fmt
-        )
-
-        pixmap = QPixmap.fromImage(img)
+        pixmap = pixmap_de_pagina(pix)
 
         if self.search_results:
             painter = QPainter(pixmap)
@@ -409,9 +407,7 @@ class NogenPDF(QMainWindow):
         for i in range(self.thumb_load_index, end_idx):
             page = self.doc.load_page(i)
             pix = page.get_pixmap(matrix=fitz.Matrix(0.2, 0.2))
-            fmt = QImage.Format_RGB888 if pix.n < 5 else QImage.Format_RGBA8888
-            img = QImage(pix.samples, pix.width, pix.height, pix.stride, fmt)
-            icon = QIcon(QPixmap.fromImage(img))
+            icon = QIcon(pixmap_de_pagina(pix))
 
             item = self.thumb_list.item(i)
             if item:
