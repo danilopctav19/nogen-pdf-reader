@@ -95,12 +95,21 @@ python main.py
 
 - Em sistemas sem FUSE (como testes em ambientes enxutos, incluindo antiX), rode com --appimage-extract-and-run.
 
+### Windows legacy (7/8/8.1):
+
+- Baixe o .7z (mais leve) ou o .zip (extrai sem baixar outro programa) e execute o EXE, em seguida abra o Boas_vindas.pdf.
+
+- Caso goste a ponto de querer sempre usar o Nogen para abrir PDFs (o que é provável), Abra o Painel de Controle > Programas > Programas Padrão. ⁠
+Clique em "Definir programas padrão" ou "Associar um tipo de arquivo ou protocolo a um programa". ⁠
+Localize a extensão .pdf, selecione e clique em "Alterar programa…". ⁠
+Escolha o NogenPDFReader_x86.exe e confirme com OK.
+
 ## 💻 Compatibilidade
 
 | Sistema Operacional | Status |
 |---------------------|--------|
 | Windows 10/11 | ✅ |
-| Windows 7/8/8.1 (Legacy) | 🧪 |
+| Windows 7/8/8.1 (Legacy) | ✅ |
 | Linux Mint 22.3 | ✅ |
 | Debian 13 | ✅ |
 | Zorin OS 18 | ✅ |
@@ -111,7 +120,7 @@ python main.py
 ## 📌 Observações
 
 - Este projeto foi criado com fins educacionais e continua sendo aprimorado como parte do aprendizado em desenvolvimento de software.
-- Consumo de memória: em testes com o AppImage da v0.4, o uso de RAM ficou entre 141 MB e 147 MB (acima dos ~49,4 MB observados em teste anterior de .exe no Windows 10, devido ao runtime embarcado e às miniaturas).
+- Consumo de memória: em testes com o AppImage da v0.4, o uso de RAM ficou entre 141 MB e 147 MB (acima dos ~49,4 MB observados em teste anterior de .exe no Windows 10 e dos ~44 MB nos Windows 7/8/8.1, devido ao runtime embarcado e às miniaturas).
 - Em pacotes portáteis/AppImage, o config.json relativo pode variar conforme o diretório de trabalho; melhorias no caminho de configuração ficam para o próximo ciclo.
 
 ## 📄 Documentação
